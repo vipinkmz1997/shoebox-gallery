@@ -2,3 +2,4 @@
 *.exe
 /build/
 *.pdb
+!/installer/ShoeboxSetup.exe

@@ -8,6 +8,12 @@ A fast photo viewer and library for Windows, in the spirit of Google's old Picas
 - **Editing:** one-click fix, crop, straighten, adjustments and effects. Your file is untouched until you save over it, and a backup is kept
 - **Collage and export:** resize, convert, and strip location data
 
+## Install
+
+Download and run [installer/ShoeboxSetup.exe](installer/ShoeboxSetup.exe). It installs for your Windows account only and needs no administrator rights. Close Shoebox first when updating.
+
+The installer is not code-signed, so Windows may warn about it, and Smart App Control blocks it when it is on.
+
 ## Build
 
 Needs 64-bit Windows 10 or 11 with .NET Framework 4.8. The compiler is already part of Windows.
@@ -16,7 +22,7 @@ Needs 64-bit Windows 10 or 11 with .NET Framework 4.8. The compiler is already p
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This creates `Shoebox.exe` and the per-user installer `ShoeboxSetup.exe`. The builds are not code-signed, so Smart App Control blocks them when it is on.
+This creates `Shoebox.exe` and the per-user installer `ShoeboxSetup.exe`. Copy the installer into `installer/` to publish a new version.
 
 ## Test
 

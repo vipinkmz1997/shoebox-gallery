@@ -10,7 +10,7 @@ A fast photo viewer and library for Windows, in the spirit of Google's old Picas
 
 ## Install
 
-Download and run [installer/ShoeboxSetup.exe](installer/ShoeboxSetup.exe). It installs for your Windows account only and needs no administrator rights. Close Shoebox first when updating.
+Get it from the [Shoebox page](https://vipinkmz1997.github.io/shoebox-gallery/), or download and run [installer/ShoeboxSetup.exe](installer/ShoeboxSetup.exe). It installs for your Windows account only and needs no administrator rights. Close Shoebox first when updating.
 
 The installer is not code-signed, so Windows may warn about it, and Smart App Control blocks it when it is on.
 
@@ -22,7 +22,7 @@ Needs 64-bit Windows 10 or 11 with .NET Framework 4.8. The compiler is already p
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This creates `Shoebox.exe` and the per-user installer `ShoeboxSetup.exe`. Copy the installer into `installer/` to publish a new version.
+This creates `Shoebox.exe` and the per-user installer `ShoeboxSetup.exe`. Copy the installer into `installer/` and push it to `main` to publish a new version. The download buttons on the page (`docs/index.html`) always serve that file, so keep its name and place.
 
 ## Test
 

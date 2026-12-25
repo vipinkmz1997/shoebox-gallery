@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoebox: a fast photo viewer and library for Windows</title>
+<meta name="description" content="Browse, search, edit and share the photos on your PC. A free Windows photo viewer in the spirit of Google's old Picasa.">
+<meta name="theme-color" content="#cfe7f5">
+<meta property="og:title" content="Shoebox for Windows">
+<meta property="og:description" content="All the photos on your PC, in one box. A fast, free photo viewer and library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vipinkmz1997.github.io/shoebox-gallery/">
+<meta property="og:image" content="https://vipinkmz1997.github.io/shoebox-gallery/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<style>
+:root{--sky:#cfe7f5;--ink:#16313f;--soft:#3f5b69;--box:#e8523a;--lid:#ff6b4f;--slot:#b93a26;--sun:#ffc145;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 Gabarito,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+.hero{background:var(--sky);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:1.25rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.35rem}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem 4rem;align-items:end;padding-block:clamp(2rem,5vw,4rem) 1rem}
+h1{font-weight:800;font-size:clamp(2.7rem,6.6vw,5.1rem);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.intro p{max-width:26rem}
+.button{display:inline-block;margin-top:1.4rem;padding:.85rem 1.6rem;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:1.2rem;text-decoration:none}
+.button:hover{background:#0c4a68}
+.intro .fine{margin-top:.8rem;font-size:1rem;color:var(--soft)}
+
+.pile{display:flex;justify-content:center;height:clamp(150px,23vw,290px);padding-top:clamp(28px,4vw,56px)}
+.photo{flex:none;width:clamp(84px,14.5vw,196px);height:max-content;margin-inline:clamp(-22px,-1.35vw,-9px);transform:translateY(var(--y)) rotate(var(--r));transition:transform .55s cubic-bezier(.3,1.35,.5,1);transition-delay:calc(var(--i)*22ms)}
+.photo svg{display:block;width:100%;background:#fff;border:clamp(4px,.55vw,8px) solid #fff;border-radius:4px;box-shadow:0 1px 5px #16313f47}
+.photo.up{transform:translateY(-6%) rotate(calc(var(--r)*.4))}
+.photo.down{transform:translateY(88%) rotate(var(--r))}
+
+.box{position:relative;background:var(--box);padding-bottom:clamp(2rem,4vw,3.25rem)}
+.lid{height:clamp(34px,4.4vw,58px);background:var(--lid)}
+.plate{width:min(780px,100% - 2.5rem);margin:clamp(1.5rem,3vw,2.5rem) auto 0;padding:1.25rem 1.5rem 1.4rem;background:#fff;border-radius:8px;box-shadow:0 0 0 6px var(--slot);text-align:center}
+.plate h2{font-size:1.3rem;font-weight:700;line-height:1.3}
+.colors{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-block:.9rem .7rem}
+.colors button{display:flex;align-items:center;gap:.45rem;min-height:42px;padding:.3rem .85rem .3rem .6rem;border:0;border-radius:21px;background:#edf3f6;color:var(--ink);font:inherit;font-size:1rem;cursor:pointer}
+.colors button:hover{background:#dbe7ed}
+.colors button[aria-pressed=true]{background:var(--ink);color:#fff}
+.colors i{width:20px;height:20px;border-radius:50%;background:var(--c)}
+.plate output{display:block;font-size:1rem;color:var(--soft)}
+
+.features{padding-block:clamp(4rem,9vw,7rem)}
+.features>h2,.know h2,.get h2{font-weight:800;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.rows{margin-top:clamp(2rem,4vw,3.5rem);display:grid;gap:clamp(2rem,4vw,3.25rem)}
+.row{display:grid;grid-template-columns:88px 13rem 1fr;gap:1rem 2rem;align-items:start}
+.row svg{width:88px;height:88px}
+.row h3{font-size:1.6rem;line-height:1.2;font-weight:700}
+.row p{max-width:36rem}
+.row p+p{margin-top:.6rem;color:var(--soft)}
+
+.know{background:var(--sky);padding-block:clamp(3.5rem,7vw,5.5rem)}
+.know .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:2rem 4rem}
+.know dl{margin:0;display:grid;gap:1.5rem}
+.know dt{font-weight:700;font-size:1.25rem}
+.know dd{margin:.2rem 0 0;max-width:38rem}
+
+.get{background:var(--sun);padding-block:clamp(3rem,6vw,4.5rem)}
+.get .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem}
+.get p{margin-top:.6rem;max-width:34rem}
+.get .button{margin:0}
+footer{padding-block:1.75rem;font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+
+@media(max-width:800px){
+ .intro,.know .wrap{grid-template-columns:1fr}
+ .row{grid-template-columns:64px 1fr;align-items:center}
+ .row svg{width:64px;height:64px}
+ .row div{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .photo{width:23vw;margin-inline:-6.2vw}
+ .pile{height:29vw;padding-top:7vw}
+ .plate{padding-inline:.8rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap top">
+  <span class="brand"><img src="logo.png" width="40" height="40" alt="">Shoebox</span>
+  <a href="https://github.com/vipinkmz1997/shoebox-gallery">Source on GitHub</a>
+ </div>
+ <div class="wrap intro">
+  <h1>All the photos on your PC, in one box</h1>
+  <div>
+   <p>Shoebox is a fast photo viewer and library for Windows, in the spirit of Google's old Picasa. It's free, and your photos stay on your computer.</p>
+   <!-- This address always serves the newest installer committed to main, so it never needs editing. -->
+   <a class="button" href="https://github.com/vipinkmz1997/shoebox-gallery/raw/main/installer/ShoeboxSetup.exe">Download for Windows</a>
+   <p class="fine">64-bit Windows 10 or 11. <a href="#know">Read this before you install</a></p>
+  </div>
+ </div>
+
+ <div class="pile" id="pile" aria-hidden="true">
+  <div class="photo" data-c="green yellow" style="--r:-7deg;--y:12%"><svg viewBox="0 0 120 150"><path fill="#f6d778" d="M0 0h120v150H0z"/><path fill="#7fb069" d="M0 80 30 30l25 45 22-52 43 70v57H0z"/><path fill="#3f7d4e" d="m0 110 22-45 24 45 20-38 24 42 14-26 16 30v32H0z"/></svg></div>
+  <div class="photo" data-c="red green" style="--r:4deg;--y:2%"><svg viewBox="0 0 120 150"><path fill="#dcebd2" d="M0 0h120v150H0z"/><path fill="#d8412f" d="M26 72 60 42l34 30v46H26z"/><path fill="#7d2318" d="M20 76 60 38l40 38-5 5-35-33-35 33z"/><path fill="#fff" d="M48 86h24v32H48z"/><path fill="#5fa052" d="M0 114q60-14 120 0v36H0z"/></svg></div>
+  <div class="photo" data-c="purple" style="--r:-3deg;--y:15%"><svg viewBox="0 0 120 150"><path fill="#7a56c9" d="M0 0h120v150H0z"/><circle cx="88" cy="34" r="12" fill="#efe6ff"/><path fill="#3a2670" d="M0 84h18V60h20v32h12V48h22v40h12V68h20v28h16v54H0z"/><path fill="#c9b3ff" d="M24 68h4v5h-4zm32-12h4v5h-4zm0 14h4v5h-4zm34 6h4v5h-4z"/></svg></div>
+  <div class="photo" data-c="blue" style="--r:5deg;--y:-1%"><svg viewBox="0 0 120 150"><path fill="#4f93c4" d="M0 0h120v150H0z"/><circle cx="86" cy="36" r="13" fill="#fff"/><path fill="#1f4357" d="m0 118 42-58 26 36 18-22 34 42v34H0z"/><path fill="#fff" d="m42 60 13 18-9-3-6 6-8-5z"/></svg></div>
+  <div class="photo" data-c="orange yellow red" style="--r:-4deg;--y:7%"><svg viewBox="0 0 120 150"><path fill="#f5853f" d="M0 0h120v150H0z"/><path fill="#ffb14a" d="M0 52h120v44H0z"/><circle cx="60" cy="88" r="25" fill="#ffe08a"/><path fill="#b83a2c" d="M0 92h120v58H0z"/><path fill="#ffd073" d="M42 101h36v4H42zm8 13h20v4H50z"/></svg></div>
+  <div class="photo" data-c="pink green" style="--r:6deg;--y:0%"><svg viewBox="0 0 120 150"><path fill="#fde3ee" d="M0 0h120v150H0z"/><path fill="#4d9058" d="M57 76h6v74h-6zm6 46q22-24 32-9-14 18-32 9z"/><g fill="#e660a0"><circle cx="60" cy="40" r="17"/><circle cx="81" cy="56" r="17"/><circle cx="73" cy="80" r="17"/><circle cx="47" cy="80" r="17"/><circle cx="39" cy="56" r="17"/></g><circle cx="60" cy="62" r="12" fill="#ffc145"/></svg></div>
+  <div class="photo" data-c="teal yellow" style="--r:-6deg;--y:10%"><svg viewBox="0 0 120 150"><path fill="#bdeee6" d="M0 0h120v150H0z"/><path fill="#21a496" d="M0 58h120v50H0z"/><path fill="#fff" d="m66 22 24 44H66zM61 32v34H44z"/><path fill="#145e57" d="M38 70h56l-9 12H48z"/><path fill="#f8d584" d="M0 108q60-16 120 4v38H0z"/></svg></div>
+  <div class="photo" data-c="blue orange" style="--r:3deg;--y:3%"><svg viewBox="0 0 120 150"><path fill="#8cc4ec" d="M0 0h120v150H0z"/><path fill="#f07c32" d="M60 24c44 0 38 48 9 68H51C22 72 16 24 60 24z"/><path fill="#ffc98a" d="M60 24c16 0 14 48 5 68H55c-9-20-11-68 5-68z"/><path fill="#6b4226" d="M50 102h20v14H50z"/><path stroke="#6b4226" stroke-width="1.5" d="m52 92 1 10m15-10-1 10"/><path fill="#3a78a8" d="M0 134q60-22 120 0v16H0z"/></svg></div>
+  <div class="photo" data-c="red purple" style="--r:8deg;--y:14%"><svg viewBox="0 0 120 150"><path fill="#e9defa" d="M0 0h120v150H0z"/><path fill="#8d63d2" d="M0 104h120v46H0z"/><path fill="#d93d33" d="M34 78c0-26 52-26 52 0 0 24-14 38-26 38S34 102 34 78z"/><path fill="#5a2b20" d="M58 48h5v16h-5z"/><path fill="#5d9a50" d="M62 54q18-16 26-4-12 14-26 4z"/></svg></div>
+ </div>
+ <div class="box">
+  <div class="lid"></div>
+  <div class="plate">
+   <h2>Remember the color, not the file name? Pick one.</h2>
+   <div class="colors" id="colors" role="group" aria-label="Search the sample photos by color">
+    <button aria-pressed="false" style="--c:#e5484d"><i></i>red</button>
+    <button aria-pressed="false" style="--c:#f2803a"><i></i>orange</button>
+    <button aria-pressed="false" style="--c:#f0c32e"><i></i>yellow</button>
+    <button aria-pressed="false" style="--c:#46a758"><i></i>green</button>
+    <button aria-pressed="false" style="--c:#2bb5a5"><i></i>teal</button>
+    <button aria-pressed="false" style="--c:#3b82f6"><i></i>blue</button>
+    <button aria-pressed="false" style="--c:#8e5fe0"><i></i>purple</button>
+    <button aria-pressed="false" style="--c:#e66ba8"><i></i>pink</button>
+   </div>
+   <output id="found">Shoebox can search your own photos by color too.</output>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="wrap features">
+  <h2>What you can do with it</h2>
+  <div class="rows">
+   <article class="row">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path fill="#cfe7f5" d="M0 0h88v88H0z"/><circle cx="38" cy="38" r="19" fill="#fff" stroke="#16313f" stroke-width="7"/><path stroke="#e8523a" stroke-width="10" stroke-linecap="round" d="m54 54 17 17"/></svg>
+    <h3>Find a photo</h3>
+    <div><p>Search by file or folder name, date, camera, tag or color. Browse by folder, month or day.</p><p>Shoebox watches the folders you choose, so new photos show up without importing them.</p></div>
+   </article>
+   <article class="row">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path fill="#ffc145" d="M0 0h88v88H0z"/><path fill="#fff" d="M12 16h64v40H12z"/><path fill="#4f93c4" d="M16 20h56v32H16z"/><path fill="#16313f" d="m16 52 18-22 12 14 8-8 18 16z"/><path fill="#fff" d="M12 62h18v12H12zm46 0h18v12H58z"/><path fill="#e8523a" d="M35 62h18v12H35z"/></svg>
+    <h3>Look through them</h3>
+    <div><p>Zoom and pan smoothly, move along the filmstrip, or start a slideshow.</p><p>The info panel shows the camera, exposure settings and where the photo was taken, when the file has them.</p></div>
+   </article>
+   <article class="row">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path fill="#ff6b4f" d="M0 0h88v88H0z"/><path stroke="#fff" stroke-width="6" stroke-linecap="round" d="M16 26h56M16 44h56M16 62h56"/><g fill="#16313f"><circle cx="56" cy="26" r="9"/><circle cx="30" cy="44" r="9"/><circle cx="48" cy="62" r="9"/></g></svg>
+    <h3>Fix a photo</h3>
+    <div><p>Use the one-click fix, or crop, straighten and adjust light and color yourself. Add an effect such as Golden, Cinema or Noir.</p><p>Your file isn't touched until you save over it, and Shoebox keeps a backup of the original when you do.</p></div>
+   </article>
+   <article class="row">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path fill="#16313f" d="M0 0h88v88H0z"/><path fill="#ffc145" d="M12 12h30v40H12z"/><path fill="#ff6b4f" d="M46 12h30v22H46z"/><path fill="#fff" d="M46 38h30v38H46z"/><path fill="#4f93c4" d="M12 56h30v20H12z"/></svg>
+    <h3>Sort and share</h3>
+    <div><p>Star favorites, make albums, and find duplicate files. Turn a selection into a collage.</p><p>Export copies in the size and format you need, with location data removed if you want.</p></div>
+   </article>
+  </div>
+ </section>
+
+ <section class="know" id="know">
+  <div class="wrap">
+   <h2>Before you install</h2>
+   <dl>
+    <div><dt>Windows may show a warning</dt><dd>The installer isn't code-signed, so Windows can't confirm who made it. If you see "Windows protected your PC" and want to continue, choose More info, then Run anyway.</dd></div>
+    <div><dt>Smart App Control blocks it</dt><dd>If Smart App Control is turned on, Shoebox won't run on that PC. You can check under Windows Security, App &amp; browser control.</dd></div>
+    <div><dt>Some formats are untested</dt><dd>Video, HEIC and camera RAW files rely on the codecs installed in Windows, and haven't been tested yet.</dd></div>
+    <div><dt>It installs for your account only</dt><dd>You don't need administrator rights. If you uninstall it, your photos, stars, albums and edits are kept.</dd></div>
+   </dl>
+  </div>
+ </section>
+
+ <section class="get">
+  <div class="wrap">
+   <div><h2>Get Shoebox</h2><p>This button always downloads the newest version. To update, close Shoebox and run the new installer.</p></div>
+   <a class="button" href="https://github.com/vipinkmz1997/shoebox-gallery/raw/main/installer/ShoeboxSetup.exe">Download for Windows</a>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap"><span>Shoebox isn't affiliated with Google or Picasa.</span><a href="https://github.com/vipinkmz1997/shoebox-gallery/issues">Report a problem</a></div></footer>
+
+<script>
+const photos=[...document.querySelectorAll('.photo')],buttons=[...document.querySelectorAll('#colors button')],found=document.getElementById('found'),intro=found.textContent;
+photos.forEach((p,i)=>{p.style.setProperty('--i',i);p.classList.add('down')});
+requestAnimationFrame(()=>requestAnimationFrame(()=>photos.forEach(p=>p.classList.remove('down'))));
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true',color=b.textContent.trim();
+  buttons.forEach(x=>x.setAttribute('aria-pressed',on&&x===b));
+  let n=0;
+  photos.forEach(p=>{const hit=p.dataset.c.split(' ').includes(color);n+=hit;p.classList.toggle('up',on&&hit);p.classList.toggle('down',on&&!hit)});
+  found.textContent=on?`${n} of ${photos.length} ${n===1?'matches':'match'}. In Shoebox, type color:${color} in the search box.`:intro;
+}));
+</script>
+</body>
+</html>
